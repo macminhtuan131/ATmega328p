@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Học ATmega328P trực tiếp từ Datasheet gốc DS40002061B: 10 ngoại vi, 26 bài thực hành Tinkercad & Microchip Studio, dự án Quạt Làm mát Thông minh.">
+  <title>Xưởng Nhúng · ATmega328P Datasheet-First Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="top-left">
+        <button class="icon-btn mobile-only" id="menu-toggle" type="button" aria-label="Mở danh mục bài học">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#overview" class="brand" id="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>Xưởng Nhúng · ATmega328P</strong>
+            <small>DS40002061B Verbatim · Quạt Thông minh</small>
+          </span>
+        </a>
+      </div>
+
+      <nav class="top-links" aria-label="Điều hướng chính">
+        <a href="#overview" data-nav="overview">Tổng quan</a>
+        <a href="#datasheet" data-nav="datasheet">Datasheet gốc</a>
+        <a href="#pinout" data-nav="pinout">Sơ đồ chân</a>
+        <a href="#lesson-1" data-nav="lessons">26 Bài thực hành</a>
+      </nav>
+
+      <div class="top-tools">
+        <button class="search-trigger" id="cmd-trigger" type="button" title="Tìm kiếm toàn cục (Ctrl+K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-label">Tìm thanh ghi, bảng, bài...</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <div class="top-progress" id="top-progress" title="Tiến độ hoàn thành checklist Tinkercad">
+          <span class="mini-ring" id="progress-ring" style="--value:0%"></span>
+          <span id="progress-text">0%</span>
+        </div>
+        <button class="icon-btn" id="theme-toggle" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Danh sách bài học"></aside>
+    <main class="main-content" id="main" tabindex="-1"></main>
+  </div>
+
+  <!-- Global Command Palette Modal (Ctrl+K) -->
+  <div class="modal-overlay" id="cmd-modal" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Tìm kiếm toàn cục">
+      <div class="cmd-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="cmd-input" placeholder="Gõ tên thanh ghi (TCCR0A, EICRA, ADCSRA...), bit (WGM12, PUD...) hoặc tên bài..." autocomplete="off">
+        <button class="cmd-esc" id="cmd-close" type="button">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Datasheet Figure Lightbox Modal -->
+  <div class="modal-overlay" id="lightbox-modal" hidden>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Xem sơ đồ Datasheet">
+      <div class="lightbox-bar">
+        <span id="lightbox-title" class="lightbox-title"></span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <a id="lightbox-pdf" class="btn secondary small" href="#" target="_blank" rel="noopener">Mở PDF gốc ↗</a>
+          <button class="icon-btn" id="lightbox-close" type="button" aria-label="Đóng">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="Datasheet Diagram">
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/datasheet-db.js"></script>
+  <script src="./data/lessons.js"></script>
+  <script src="./data/lesson-ds-map.js"></script>
+  <script src="./js/datasheet-ui.js"></script>
+  <script src="./js/simulators.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
