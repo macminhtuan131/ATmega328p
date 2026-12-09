@@ -1,30 +1,29 @@
-// Khóa học ATmega328P Zero to Hero — 26 Bài Micro-drill: Dự án Quạt Làm mát Thông minh (10 Ngoại vi)
+// Khóa học ATmega328P Zero to Hero — 26 Bài Micro-drill: Dự án Bể Khuấy Trộn Chất Lỏng (Nâng cấp Mục 4.5 / Hình 14.7)
 window.CourseData = {
   peripherals: [
-    { name: "Clock", lessonId: "lesson-1", badge: "accent", basics: "Xung nhịp 16 MHz (F_CPU) định nhịp toàn bộ chip.", app: "Định thời gian _delay_ms, tần số PWM, Timer1 hẹn giờ 1s và Baud UART." },
-    { name: "GPIO", lessonId: "lesson-1", badge: "accent", basics: "DDRx, PORTx, PINx điều khiển từng chân 0V/5V.", app: "Điều khiển chiều/phanh cầu H L293D, bật LED quá nhiệt, đọc nút TIMER." },
-    { name: "PWM", lessonId: "lesson-9", badge: "cyan", basics: "TCCR0A, TCCR0B, OCR0A băm xung 0–100%.", app: "Điều chỉnh tốc độ quạt DC mượt mà từ 0% đến 100% qua chân Enable L293D." },
-    { name: "Interrupt", lessonId: "lesson-12", badge: "rose", basics: "EICRA, EIMSK, PCICR, PCMSK2 xử lý sự kiện tức thì.", app: "Nút MODE đổi AUTO/MANUAL (INT0) và nút dừng khẩn cấp E-Stop (PCINT2)." },
-    { name: "Timer", lessonId: "lesson-17", badge: "cyan", basics: "Timer1 16-bit chế độ CTC đếm chuẩn xác độc lập CPU.", app: "Tạo nhịp 50 ms đọc cảm biến & đồng hồ đếm ngược hẹn giờ tắt quạt từng giây." },
-    { name: "ADC", lessonId: "lesson-19", badge: "amber", basics: "ADMUX, ADCSRA đọc điện áp 0–5V thành số 0–1023.", app: "Đọc cảm biến nhiệt độ TMP36 (A0) và biến trở chỉnh tốc độ tay (A1)." },
-    { name: "USART", lessonId: "lesson-22", badge: "purple", basics: "UBRR0, UCSR0B, UDR0 truyền nhận UART không cần Serial.", app: "Nhận lệnh PC (A, M, T30, S) & vẽ đồ thị nhiệt độ trên Serial Plotter." },
-    { name: "TWI (I2C)", lessonId: "lesson-23", badge: "green", basics: "TWBR, TWCR, TWDR giao tiếp 2 dây có địa chỉ.", app: "Hiển thị Nhiệt độ (°C), Chế độ, % Gió và Timer lên màn hình LCD 16x2 I2C." },
-    { name: "SPI", lessonId: "lesson-24", badge: "purple", basics: "SPCR, SPSR, SPDR truyền 1 byte tốc độ cao.", app: "Lái IC 74HC595 hiển thị thanh 8 LED vạch tốc độ gió trực quan." },
-    { name: "EEPROM", lessonId: "lesson-25", badge: "amber", basics: "EEAR, EEDR, EECR lưu dữ liệu không mất khi tắt điện.", app: "Lưu chế độ AUTO/MANUAL và ngưỡng nhiệt độ cài đặt qua các lần Reset." }
+    { name: "Clock", lessonId: "lesson-1", badge: "accent", basics: "Xung nhịp thạch anh 16 MHz (F_CPU) định nhịp toàn bộ lõi chip.", app: "Tạo gốc thời gian cho Fast PWM, Timer1 CTC đếm chu trình khuấy 10s và Baud UART 9600 bps." },
+    { name: "GPIO", lessonId: "lesson-1", badge: "accent", basics: "DDRx, PORTx, PINx điều khiển từng chân 0V/5V ở cấp bit.", app: "Bật tắt LED mô phỏng Bơm nạp (Pump - PB0), đảo chiều CW/CCW và phanh động năng cầu H L293D." },
+    { name: "PWM", lessonId: "lesson-9", badge: "cyan", basics: "TCCR0A, TCCR0B, OCR0A băm xung phần cứng 0–100% không tốn CPU.", app: "Khởi động mềm cánh khuấy (Soft-Start tránh văng dịch) và chỉnh 3 cấp tốc độ khuấy qua Enable L293D." },
+    { name: "Interrupt", lessonId: "lesson-12", badge: "rose", basics: "EICRA, EIMSK, PCICR, PCMSK2 phản hồi sự kiện phần cứng tức thì.", app: "Nút đa năng INT0 (D2): đang bơm bấm giả lập chạm mức ULS, đang khuấy bấm kích E-Stop phanh gấp." },
+    { name: "Timer", lessonId: "lesson-17", badge: "cyan", basics: "Timer1 16-bit chế độ CTC đếm nhịp nền 50 ms chuẩn xác độc lập CPU.", app: "Định thời T1 = 10s (5s quay thuận CW → phanh ngắn → 5s quay nghịch CCW) và khóa chống dội 300 ms." },
+    { name: "USART", lessonId: "lesson-22", badge: "purple", basics: "UBRR0, UCSR0B, UDR0 truyền nhận nối tiếp thuần thanh ghi.", app: "Bảng điều khiển PC (S=Start, X=Stop, 1/2/3=tốc độ, R=Reset mẻ) và in trạng thái FSM trực tiếp." },
+    { name: "EEPROM", lessonId: "lesson-25", badge: "amber", basics: "EEAR, EEDR, EECR lưu dữ liệu bền vững không mất khi tắt điện.", app: "Lưu tổng số mẻ trộn đã hoàn thành và cấp tốc độ khuấy mặc định qua các lần Reset (từ địa chỉ 0x010)." },
+    { name: "ADC (Mở rộng)", lessonId: "lesson-19", badge: "amber", basics: "ADMUX, ADCSRA số hóa điện áp 0–5V thành số 10-bit (0–1023).", app: "Mở rộng tùy chọn: đo nhiệt độ dung dịch TMP36 (A0), chỉnh tốc độ vô cấp (A1) hoặc đo sụt áp VCC nội." },
+    { name: "TWI / I2C (Mở rộng)", lessonId: "lesson-23", badge: "green", basics: "TWBR, TWCR, TWDR giao tiếp 2 dây chuẩn 100 kHz có địa chỉ 7-bit.", app: "Mở rộng tùy chọn: hiển thị trạng thái bể (PUMPING / MIXING 10s / Mẻ #) lên LCD 16x2 I2C." },
+    { name: "SPI (Mở rộng)", lessonId: "lesson-24", badge: "purple", basics: "SPCR, SPSR, SPDR dịch 1 byte đồng bộ tốc độ cao 1 MHz.", app: "Mở rộng tùy chọn: lái IC 74HC595 hiển thị thanh 8 LED tiến trình 10 giây khuấy trộn." }
   ],
 
   masterPinout: [
-    { avr: "PD0 / PD1", uno: "D0 / D1", peripheral: "USART0 (RX/TX)", role: "Giao tiếp PC, nhận lệnh & vẽ đồ thị Serial Plotter" },
-    { avr: "PD2 (INT0)", uno: "D2", peripheral: "External Interrupt", role: "Nút nhấn MODE — chuyển chế độ AUTO ↔ MANUAL" },
-    { avr: "PD4 / PD5", uno: "D4 / D5", peripheral: "GPIO Output", role: "IN1, IN2 của cầu H L293D (quay quạt / phanh dừng)" },
-    { avr: "PD6 (OC0A)", uno: "D6", peripheral: "Timer0 Fast PWM", role: "Enable 1,2 của L293D — chỉnh tốc độ quạt 0–100%" },
-    { avr: "PD7 (PCINT23)", uno: "D7", peripheral: "Pin Change Interrupt", role: "Nút E-STOP (Dừng khẩn cấp mức thấp, Pull-up nội)" },
-    { avr: "PB0", uno: "D8", peripheral: "GPIO Output", role: "LED cảnh báo quá nhiệt (>45°C) hoặc lỗi E-Stop" },
-    { avr: "PB1", uno: "D9", peripheral: "GPIO Input", role: "Nút nhấn TIMER — bấm để hẹn thêm 10 giây tắt quạt" },
-    { avr: "PB2 / PB3 / PB5", uno: "D10 / D11 / D13", peripheral: "SPI Master", role: "SS, MOSI, SCK nối IC 74HC595 lái thanh 8 LED mức gió" },
-    { avr: "PC0 (ADC0)", uno: "A0", peripheral: "ADC 10-bit", role: "Cảm biến nhiệt độ TMP36 (trái 5V, giữa A0, phải GND)" },
-    { avr: "PC1 (ADC1)", uno: "A1", peripheral: "ADC 10-bit", role: "Biến trở chỉnh tốc độ quạt bằng tay khi ở chế độ MANUAL" },
-    { avr: "PC4 / PC5", uno: "A4 / A5", peripheral: "TWI (I2C)", role: "SDA / SCL nối màn hình LCD 16x2 I2C (địa chỉ 0x20)" }
+    { avr: "PD0 / PD1", uno: "D0 / D1", peripheral: "USART0 (Cốt lõi)", role: "Bảng điều khiển PC: gửi S (Start), X (Stop), 1/2/3 (Tốc độ), R (Reset mẻ) và xem log FSM" },
+    { avr: "PD2 (INT0)", uno: "D2", peripheral: "External Interrupt (Cốt lõi)", role: "1 Nút nhấn đa năng (Pull-up nội): đang bơm → kích cảm biến ULS; đang khuấy → E-STOP phanh gấp" },
+    { avr: "PD4 / PD5", uno: "D4 / D5", peripheral: "GPIO Output (Cốt lõi)", role: "IN1, IN2 của cầu H L293D: đảo chiều cánh khuấy Mixer (CW ↔ CCW) và phanh động năng" },
+    { avr: "PD6 (OC0A)", uno: "D6", peripheral: "Timer0 Fast PWM (Cốt lõi)", role: "Enable 1,2 của L293D: khởi động mềm Soft-Start và chỉnh 3 cấp tốc độ cánh khuấy Mixer" },
+    { avr: "PB0", uno: "D8", peripheral: "GPIO Output (Cốt lõi)", role: "LED Pump (qua trở 220Ω): sáng khi đang bơm nạp chất lỏng vào bể, chớp khi E-Stop" },
+    { avr: "PD7 (PCINT23)", uno: "D7", peripheral: "Pin Change Int (Mở rộng)", role: "Tùy chọn: nút dừng khẩn cấp E-Stop vật lý tách riêng nếu muốn dùng 2 nút" },
+    { avr: "PB1", uno: "D9", peripheral: "GPIO Input (Mở rộng)", role: "Tùy chọn: nút nhấn rời để nạp lại chu trình khuấy 10s trong các bài thực hành đơn lẻ" },
+    { avr: "PB2 / PB3 / PB5", uno: "D10 / D11 / D13", peripheral: "SPI Master (Mở rộng)", role: "Tùy chọn: SS, MOSI, SCK nối IC 74HC595 lái thanh 8 LED tiến trình khuấy trộn" },
+    { avr: "PC0 / PC1", uno: "A0 / A1", peripheral: "ADC 10-bit (Mở rộng)", role: "Tùy chọn: cảm biến nhiệt độ dung dịch TMP36 (A0) và biến trở chỉnh tốc độ vô cấp (A1)" },
+    { avr: "PC4 / PC5", uno: "A4 / A5", peripheral: "TWI / I2C (Mở rộng)", role: "Tùy chọn: SDA / SCL nối màn hình LCD 16x2 I2C (địa chỉ 0x20) hiển thị trạng thái bể" }
   ],
 
   lessons: [
@@ -686,23 +685,25 @@ void loop() {
 
     {
       id: "lesson-15", num: "15", group: "Chặng 4 · Ngắt từng thanh ghi",
-      title: "Nút MODE (INT0): Đổi chế độ AUTO ↔ MANUAL tức thì",
-      shortTitle: "INT0 Đổi Mode AUTO/MAN",
+      title: "Nút ULS / E-STOP (INT0): Chuyển Bơm → Khuấy & Dừng khẩn cấp",
+      shortTitle: "INT0 Cảm biến ULS / E-Stop",
       peripherals: ["Interrupt"],
-      summary: "Đề bài: Dùng nút nhấn D2 (INT0) để chuyển qua lại giữa chế độ AUTO (LED D8 tắt) và MANUAL (LED D8 sáng) bất cứ lúc nào.",
+      summary: "Đề bài: Dùng duy nhất 1 nút nhấn tại D2 (INT0) mô phỏng cảm biến mức ULS: khi đang bơm (LED Pump D8 sáng), bấm D2 lập tức tắt Pump và kích hoạt trạng thái khuấy; bấm lần nữa khi đang khuấy sẽ dừng khẩn cấp.",
       simulator: null,
-      theoryHtml: `<p><strong>Ứng dụng INT0 vào Quạt Thông minh:</strong></p>
-        <p>Mỗi lần người dùng bấm nút <code>MODE</code> ở chân <code>D2</code>, ngắt <code>ISR(INT0_vect)</code> lập tức đảo biến cờ <code>auto_mode ^= 1;</code> (<code>1</code> = Tự động theo nhiệt độ, <code>0</code> = Chỉnh tay bằng biến trở).</p>`,
+      theoryHtml: `<p><strong>Ứng dụng INT0 vào Bể Khuấy Trộn Chất Lỏng (Hình 14.7):</strong></p>
+        <p>Khi bể đang bơm nạp (<code>PUMPING</code>), bấm nút <code>D2</code> giả lập chất lỏng chạm cảm biến mức trên <code>ULS</code> → ngắt <code>ISR(INT0_vect)</code> dựng cờ <code>btn_event = 1</code> để vòng lặp chính tắt LED <code>Pump</code> và bật cánh khuấy <code>Mixer</code>. Khi đang khuấy (<code>MIXING</code>), bấm lại nút <code>D2</code> sẽ kích <code>E-STOP</code>!</p>`,
       tinkercad: {
-        parts: ["Arduino Uno R3", "1 Nút nhấn MODE (D2 - GND)", "1 LED D8"],
-        wiring: [["Nút MODE", "D2 (PD2) và GND", ""], ["LED báo MANUAL", "D8 (PB0) qua 220Ω xuống GND", "Sáng = MANUAL, Tắt = AUTO"]],
+        parts: ["Arduino Uno R3", "1 Nút nhấn ULS/E-Stop (D2 - GND)", "1 LED Pump (D8 qua trở 220Ω)"],
+        wiring: [["Nút ULS / E-Stop", "D2 (PD2) và GND", "Pull-up nội, kích sườn xuống INT0"], ["LED Pump", "D8 (PB0) qua 220Ω xuống GND", "Sáng = PUMPING, Tắt = MIXING / STOP"]],
         codeTinkercad: `#include <avr/io.h>
 #include <avr/interrupt.h>
 
-volatile uint8_t auto_mode = 1; // 1 = AUTO, 0 = MANUAL
+// 0 = PUMPING (đang bơm), 1 = MIXING (đang khuấy), 2 = E_STOP
+volatile uint8_t tank_state = 0;
+volatile uint8_t btn_event  = 0;
 
 ISR(INT0_vect) {
-    auto_mode ^= 1; // ĐỀ BÀI: Đảo chế độ ngay khi bấm nút D2
+    btn_event = 1; // Chỉ dựng cờ nhẹ trong ISR, xử lý chuyển trạng thái ở loop()
 }
 
 void setup() {
@@ -710,21 +711,35 @@ void setup() {
     DDRB |= (1 << PB0);
     DDRD &= ~(1 << PD2); PORTD |= (1 << PD2);
     EICRA = (1 << ISC01); EIMSK = (1 << INT0); sei();
+    PORTB |= (1 << PB0); // Bắt đầu ở trạng thái PUMPING (LED Pump sáng)
+    Serial.println("Trang thai: PUMPING (Bam D2 gia lap cham ULS)");
 }
 void loop() {
-    if (auto_mode) PORTB &= ~(1 << PB0);
-    else           PORTB |=  (1 << PB0);
-    Serial.println(auto_mode ? "Che do: AUTO" : "Che do: MANUAL");
-    delay(300);
+    if (btn_event) {
+        btn_event = 0;
+        delay(250); // Chống dội phím cơ khí
+        if (tank_state == 0) {
+            tank_state = 1;
+            PORTB &= ~(1 << PB0); // Chạm ULS -> tắt LED Pump, chuyển sang MIXING
+            Serial.println("Cham ULS! Tat Pump -> Chuyen sang MIXING");
+        } else if (tank_state == 1) {
+            tank_state = 2;
+            Serial.println("E-STOP! Da dung khan cap canh khuay");
+        } else {
+            tank_state = 0;
+            PORTB |= (1 << PB0); // Khởi động lại mẻ bơm mới
+            Serial.println("Khoi dong me moi -> PUMPING");
+        }
+    }
 }`,
-        codeMicrochip: `// Giữ nguyên ISR(INT0_vect) và cấu hình EICRA/EIMSK.`,
-        checks: ["Bấm nút D2: LED D8 bật/tắt đổi trạng thái và Serial Monitor đổi ngay giữa AUTO và MANUAL."]
+        codeMicrochip: `// Giữ nguyên ISR(INT0_vect) dựng cờ btn_event và đổi delay(250) bằng khóa chống dội Timer1 ở Bài 26.`,
+        checks: ["Lúc đầu LED Pump (D8) sáng (PUMPING). Bấm D2 lần 1: LED tắt, Serial báo chạm ULS chuyển sang MIXING; bấm D2 lần 2: báo E-STOP."]
       },
       quiz: {
-        q: "Trong lệnh auto_mode ^= 1;, nếu auto_mode đang bằng 1 thì kết quả sau lệnh là mấy?",
-        options: ["0", "1", "2", "255"],
+        q: "Vì sao trong ISR(INT0_vect) của Bể khuấy trộn ta chỉ dựng cờ btn_event = 1 rồi để vòng lặp chính xử lý?",
+        options: ["Giữ ISR chạy cực nhanh (< 2 µs), tránh gọi delay hay in Serial gây treo ngắt", "Vì ISR không đọc được biến toàn cục", "Vì Serial không chạy với INT0", "Để LED sáng hơn"],
         answer: 0,
-        explain: "Chính xác! 1 XOR 1 = 0, dùng để đảo chế độ cực gọn."
+        explain: "Chính xác! Flag-based ISR là chuẩn thiết kế firmware chuyên nghiệp."
       }
     },
 
@@ -824,32 +839,31 @@ int main(void) {
 
     {
       id: "lesson-18", num: "18", group: "Chặng 5 · Timer1 từng thanh ghi",
-      title: "Lệnh TIMSK1 = (1 << OCIE1A); — Hẹn giờ tắt quạt từng giây",
-      shortTitle: "TIMSK1 Hẹn giờ tắt quạt",
+      title: "Lệnh TIMSK1 = (1 << OCIE1A); — Định thời khuấy T1 = 10s (CW → CCW)",
+      shortTitle: "TIMSK1 Chu trình khuấy 10s",
       peripherals: ["Timer"],
-      summary: "Đề bài: Bật ngắt Timer1 mỗi đúng 1 giây (Prescaler = 256, OCR1A = 62499) để làm đồng hồ đếm ngược 10 giây rồi tự tắt quạt DC.",
+      summary: "Đề bài: Bật ngắt Timer1 mỗi đúng 1 giây (Prescaler = 256, OCR1A = 62499) thay thế rơ-le thời gian T1 (10s) trong Hình 14.7: khuấy thuận CW 5 giây → đảo chiều CCW 5 giây → tự tắt cánh khuấy Mixer.",
       simulator: null,
       theoryHtml: `<p><strong>Lệnh trọng tâm hôm nay:</strong> <code>OCR1A = 62499; TIMSK1 = (1 &lt;&lt; OCIE1A);</code></p>
-        <p>Với thạch anh 16 MHz và Prescaler 256: <code>(16,000,000 / 256) - 1 = 62499</code> → cứ đúng <strong>1.000 giây</strong> ngắt <code>ISR(TIMER1_COMPA_vect)</code> chạy 1 lần để trừ biến <code>timer_sec--</code> cho đến 0 thì tắt quạt!</p>`,
+        <p>Với thạch anh 16 MHz và Prescaler 256: <code>(16,000,000 / 256) - 1 = 62499</code> → cứ đúng <strong>1.000 giây</strong> ngắt <code>ISR(TIMER1_COMPA_vect)</code> chạy 1 lần để đếm chu trình khuấy <code>T1 = 10s</code> (5s đầu quay thuận CW, 5s sau đảo chiều CCW chống lắng cặn, về 0 tự tắt Mixer).</p>`,
       tinkercad: {
-        parts: ["Giữ nguyên mạch Motor L293D (Bài 06)", "Thêm nút TIMER ở D9 (PB1) để hẹn lại 10 giây"],
-        wiring: [["Nút TIMER", "D9 (PB1) và GND", "Bấm để đặt hẹn giờ 10 giây"]],
+        parts: ["Giữ nguyên mạch Motor Mixer L293D (Bài 06)", "1 Nút nhấn khởi chạy lại mẻ 10s ở D2 (PD2)"],
+        wiring: [["Nút ULS / Khởi chạy mẻ", "D2 (PD2) và GND", "Bấm để nạp lại chu trình khuấy T1 = 10 giây"]],
         codeTinkercad: `#include <avr/io.h>
 #include <avr/interrupt.h>
 
-volatile uint8_t timer_sec = 10; // Hẹn giờ 10 giây
+volatile uint8_t mix_sec = 10; // Thời gian khuấy T1 = 10 giây
 volatile uint8_t one_sec_flag = 0;
 
 ISR(TIMER1_COMPA_vect) {
-    if (timer_sec > 0) timer_sec--;
+    if (mix_sec > 0) mix_sec--;
     one_sec_flag = 1;
 }
 
 void setup() {
     Serial.begin(9600);
     DDRD |= (1 << PD4) | (1 << PD5) | (1 << PD6);
-    PORTD |= (1 << PD4); PORTD &= ~(1 << PD5);
-    DDRB &= ~(1 << PB1); PORTB |= (1 << PB1);
+    DDRD &= ~(1 << PD2); PORTD |= (1 << PD2);
 
     TCCR0A = (1 << COM0A1) | (1 << WGM01) | (1 << WGM00);
     TCCR0B = (1 << CS01) | (1 << CS00);
@@ -860,18 +874,27 @@ void setup() {
     sei();
 }
 void loop() {
-    if (!(PINB & (1 << PB1))) { cli(); timer_sec = 10; sei(); } // Bấm D9 nạp lại 10s
+    if (!(PIND & (1 << PD2))) { cli(); mix_sec = 10; sei(); } // Bấm D2 nạp lại 10s
     if (one_sec_flag) {
         one_sec_flag = 0;
-        OCR0A = (timer_sec > 0) ? 180 : 0; // Còn giờ -> quay, hết giờ -> tắt!
-        Serial.print("Hen gio con: "); Serial.print(timer_sec); Serial.println(" s");
+        if (mix_sec > 5) {
+            PORTD |= (1 << PD4); PORTD &= ~(1 << PD5); OCR0A = 180; // 5s đầu: CW
+            Serial.print("Khuay thuan CW | con: ");
+        } else if (mix_sec > 0) {
+            PORTD &= ~(1 << PD4); PORTD |= (1 << PD5); OCR0A = 180; // 5s sau: CCW
+            Serial.print("Khuay nghich CCW | con: ");
+        } else {
+            PORTD |= (1 << PD4) | (1 << PD5); OCR0A = 0;            // Hết 10s: Dừng
+            Serial.print("Hoan thanh me khuay | con: ");
+        }
+        Serial.print(mix_sec); Serial.println(" s");
     }
 }`,
         codeMicrochip: `// Thay setup()/loop() bằng int main(void) + while(1).`,
-        checks: ["Quạt quay trong khi Serial đếm ngược 10 → 9 → ... → 0 s; về 0 quạt tự tắt. Bấm nút D9 quạt quay lại 10 giây!"]
+        checks: ["Cánh khuấy Mixer quay thuận từ 10→6s, tự đảo chiều quay nghịch từ 5→1s, về 0s tự dừng. Bấm D2 chạy lại đúng 10 giây!"]
       },
       quiz: {
-        q: "Với thạch anh 16 MHz, Prescaler 256, tại sao OCR1A = 62499 lại tạo ra ngắt đúng 1 giây?",
+        q: "Với thạch anh 16 MHz, Prescaler 256, tại sao OCR1A = 62499 lại tạo ra ngắt đúng 1 giây thay thế rơ-le thời gian T1?",
         options: ["Vì (16,000,000 / 256) - 1 = 62,499", "Vì Timer1 đếm tối đa 62499", "Vì 1 giây có 62499 ms", "Vì OCR0A = 255"],
         answer: 0,
         explain: "Chính xác!"
@@ -919,15 +942,15 @@ void loop() {
 
     {
       id: "lesson-20", num: "20", group: "Chặng 6 · ADC từng thanh ghi",
-      title: "Tự động chỉnh tốc độ quạt (OCR0A) theo nhiệt độ TMP36",
-      shortTitle: "Quạt Auto theo Nhiệt độ",
+      title: "Mở rộng ADC: Tự chỉnh tốc độ cánh khuấy (OCR0A) theo nhiệt độ dung dịch",
+      shortTitle: "ADC Khuấy Auto theo Nhiệt",
       peripherals: ["ADC", "PWM"],
-      summary: "Đề bài: Dưới 25°C quạt tắt; từ 25°C → 45°C quạt tự động tăng tốc mượt từ 80 → 255 theo nhiệt độ.",
+      summary: "Đề bài mở rộng: Nếu gắn cảm biến nhiệt độ dung dịch TMP36 (A0), dưới 25°C cánh khuấy nghỉ; từ 25°C → 45°C cánh khuấy tăng tốc mượt từ 80 → 255 để giải nhiệt/trộn đều dung dịch.",
       simulator: null,
-      theoryHtml: `<p><strong>Logic điều khiển tự động:</strong></p>
+      theoryHtml: `<p><strong>Logic điều khiển mở rộng cho bể khuấy có gia nhiệt:</strong></p>
         <p>Ánh xạ tuyến tính: nếu <code>tempC &lt; 25</code> thì <code>OCR0A = 0</code>; nếu <code>25..45°C</code> thì <code>OCR0A = 80 + (tempC - 25) * 9</code> (kẹp tối đa <code>255</code>).</p>`,
       tinkercad: {
-        parts: ["Giữ nguyên mạch Motor L293D + TMP36 (A0)"],
+        parts: ["Giữ nguyên mạch Motor Mixer L293D + TMP36 (A0) — bài mở rộng ADC"],
         wiring: [["Không đổi dây", "Kết hợp mạch Bài 09 và Bài 19", ""]],
         codeTinkercad: `#include <avr/io.h>
 
@@ -953,26 +976,26 @@ void loop() {
     }
 }`,
         codeMicrochip: `// Chuyển setup()/loop() thành int main(void) + while(1).`,
-        checks: ["Kéo TMP36 xuống dưới 25°C: quạt tắt hẳn. Kéo lên 30°C → 45°C: quạt quay nhanh dần rõ rệt!"]
+        checks: ["Kéo TMP36 xuống dưới 25°C: cánh khuấy dừng. Kéo lên 30°C → 45°C: cánh khuấy quay nhanh dần rõ rệt!"]
       },
       quiz: {
         q: "Tại sao ở 25°C ta cho OCR0A bắt đầu từ 80 chứ không phải 1?",
-        options: ["Vì PWM quá nhỏ (<60) không đủ lực thắng ma sát tĩnh để cánh quạt quay", "Vì 80 là giá trị nhỏ nhất của Timer0", "Để tiết kiệm điện", "Để không bị cháy LED"],
+        options: ["Vì PWM quá nhỏ (<60) không đủ mô-men thắng lực cản chất lỏng và ma sát tĩnh của động cơ DC", "Vì 80 là giá trị nhỏ nhất của Timer0", "Để tiết kiệm điện", "Để không bị cháy LED"],
         answer: 0,
-        explain: "Chính xác! Động cơ DC luôn cần một mức PWM tối thiểu để khởi động."
+        explain: "Chính xác! Cánh khuấy trong chất lỏng luôn cần mức PWM tối thiểu để thắng lực cản khởi động."
       }
     },
 
     {
       id: "lesson-21", num: "21", group: "Chặng 6 · ADC từng thanh ghi",
-      title: "Đọc kênh ADC1 (A1) — Chỉnh tay MANUAL & Cảnh báo quá nhiệt",
-      shortTitle: "ADC1 Manual & Quá nhiệt",
+      title: "Mở rộng ADC1 (A1): Chỉnh tốc độ khuấy vô cấp & Cảnh báo quá nhiệt",
+      shortTitle: "ADC1 Chỉnh tay & Quá nhiệt",
       peripherals: ["ADC"],
-      summary: "Đề bài: Thêm Biến trở vào A1 để chỉnh tốc độ khi ở chế độ MANUAL (nút D2), đồng thời nếu nhiệt độ > 45°C sẽ bật LED cảnh báo quá nhiệt D8.",
+      summary: "Đề bài mở rộng: Thêm Biến trở vào A1 để chỉnh tốc độ cánh khuấy vô cấp khi ở chế độ tay (MANUAL), đồng thời bật LED D8 cảnh báo nếu dung dịch vượt quá 45°C.",
       simulator: "adc",
-      theoryHtml: `<p><strong>Phối hợp 2 kênh ADC:</strong> <code>adc_read(0)</code> đọc nhiệt độ phòng, <code>adc_read(1)</code> đọc biến trở vặn tay. Thử kéo 2 thanh trượt ở mô phỏng bên dưới!</p>`,
+      theoryHtml: `<p><strong>Phối hợp 2 kênh ADC (tùy chọn mở rộng bể trộn):</strong> <code>adc_read(0)</code> đọc nhiệt độ dung dịch, <code>adc_read(1)</code> đọc biến trở chỉnh tốc độ khuấy tay.</p>`,
       tinkercad: {
-        parts: ["Giữ nguyên mạch Bài 20", "Thêm Biến trở nối A1", "Nút MODE D2", "LED D8"],
+        parts: ["Giữ nguyên mạch Bài 20", "Thêm Biến trở nối A1 (tùy chọn)", "Nút D2", "LED D8"],
         wiring: [["Biến trở", "2 chân ngoài 5V & GND; chân giữa A1 (PC1)", ""]],
         codeTinkercad: `#include <avr/io.h>
 #include <avr/interrupt.h>
@@ -997,20 +1020,20 @@ void setup() {
 }
 void loop() {
     int16_t t = (int16_t)((((int32_t)adc_read(0) * 5000L) / 1023L - 500L) / 10L);
-    if (t > 45) PORTB |= (1 << PB0); else PORTB &= ~(1 << PB0); // Quá nhiệt >45C
+    if (t > 45) PORTB |= (1 << PB0); else PORTB &= ~(1 << PB0); // Cảnh báo quá nhiệt >45C
 
     if (auto_mode) {
         if (t < 25) OCR0A = 0;
         else { int16_t p = 80 + (t - 25) * 9; OCR0A = (p > 255) ? 255 : p; }
     } else {
-        OCR0A = (uint8_t)(adc_read(1) >> 2); // Chế độ MANUAL: vặn biến trở A1
+        OCR0A = (uint8_t)(adc_read(1) >> 2); // Chế độ chỉnh tay bằng biến trở A1
     }
 }`,
         codeMicrochip: `// Chuyển setup()/loop() thành int main(void) + while(1).`,
-        checks: ["Khi AUTO: vặn TMP36 chỉnh tốc độ; trên 45°C LED D8 sáng. Bấm nút D2 sang MANUAL: vặn biến trở A1 chỉnh tốc độ quạt!"]
+        checks: ["Khi AUTO: kéo TMP36 đổi tốc độ cánh khuấy; trên 45°C LED D8 sáng. Bấm D2 sang MANUAL: vặn biến trở A1 chỉnh tốc độ!"]
       },
       quiz: {
-        q: "Khi bấm nút D2 sang chế độ MANUAL, ngoại vi nào quyết định tốc độ quạt?",
+        q: "Khi bấm nút D2 sang chế độ chỉnh tay MANUAL, ngoại vi nào quyết định tốc độ cánh khuấy?",
         options: ["Kênh ADC1 (Biến trở A1)", "Cảm biến TMP36", "EEPROM", "SPI"],
         answer: 0,
         explain: "Chính xác!"
@@ -1221,154 +1244,269 @@ void loop() {
       }
     },
 
-    // ================= CHẶNG 8: BÀI TẬP LỚN (QUẠT THÔNG MINH) =================
+    // ================= CHẶNG 8: BÀI TẬP LỚN (BỂ KHUẤY TRỘN CHẤT LỎNG) =================
     {
       id: "lesson-26", num: "26", group: "Chặng 8 · Bài tập lớn (Hero)",
-      title: "Tổng hợp 10 Ngoại vi: Hệ thống Quạt Làm mát Thông minh",
-      shortTitle: "BTL: Quạt Thông minh",
-      peripherals: ["Clock", "GPIO", "Interrupt", "Timer", "PWM", "ADC", "USART", "TWI (I2C)", "SPI", "EEPROM"],
-      summary: "Đề bài lớn: Ghép toàn bộ 25 bài lệnh lẻ thành Hệ thống Quạt Thông minh hoàn chỉnh: tự chỉnh tốc độ theo nhiệt độ TMP36, chế độ AUTO/MANUAL (INT0), hẹn giờ tắt (Timer1), LCD I2C, thanh 8 LED SPI, điều khiển UART, cảnh báo quá nhiệt, E-Stop và lưu EEPROM.",
+      title: "Tổng hợp Dự án: Bộ điều khiển Bể Khuấy Trộn Chất Lỏng (Nâng cấp Hình 14.7)",
+      shortTitle: "BTL: Bể Khuấy Trộn",
+      peripherals: ["Clock", "GPIO", "Interrupt", "Timer", "PWM", "USART", "EEPROM"],
+      summary: "Đề bài lớn: Số hóa mạch rơ-le Mục 4.5 (Hình 14.7) thành Hệ thống Bể Khuấy Trộn Chất Lỏng chạy trên phần cứng tối giản (1 DC Motor Mixer qua L293D + 1 LED Pump + 1 Nút nhấn INT0 + PC USART0 + EEPROM): khởi động mềm PWM, khuấy đảo chiều CW/CCW 10 giây bằng Timer1 CTC, phanh động năng E-Stop và lưu số mẻ vào EEPROM.",
       simulator: null,
-      theoryHtml: `<p><strong>Kiến trúc ghép 25 bài lệnh thành Hệ thống Quạt Thông minh:</strong></p>
-        <pre class="ascii-diagram">  [TMP36 (A0)] ──► (AUTO: 25..45°C → PWM 80..255) ──► [Quạt DC (L293D - D6)]
-  [Biến trở (A1)]► (MANUAL: 0..1023 → PWM 0..255)  ──┘       │
-  [Nút D2 INT0]  ► Đổi AUTO ↔ MANUAL + Lưu EEPROM            ├──► [8 LED SPI (74HC595)]
-  [Nút D9]       ► Hẹn giờ +10 giây (Timer1 đếm ngược 1s)    └──► [LCD I2C (A4/A5) + UART]
-  [Nút D7 PCINT2 / Nhiệt > 45°C] ──► Khóa E-Stop / Bật LED cảnh báo D8</pre>`,
+      theoryHtml: `<p><strong>Kiến trúc Máy trạng thái (FSM) cho Bể Khuấy Trộn Chất Lỏng:</strong></p>
+        <pre class="ascii-diagram">  [PC USART0 (9600 bps)] ─► Gửi 'S' (Start) / 'X' (Stop) / '1','2','3' (Tốc độ) / 'R' (Reset mẻ)
+                                │
+  [IDLE] ──('S')──► [PUMPING] (LED Pump D8 SÁNG, Mixer tắt)
+                        │
+         (Bấm nút D2 INT0 = chạm cảm biến mức ULS)
+                        ▼
+                    [MIXING] (Tắt LED Pump; Timer1 50ms: Soft-Start PWM → 5s CW → 0.5s Phanh → 5s CCW)
+                        │                                    │
+               (Đủ 10.5s tự xong)            (Bấm D2 hoặc gửi 'X' bất kỳ lúc nào)
+                        ▼                                    ▼
+             [DONE → IDLE + EEPROM++]                   [E_STOP]
+             (Lưu tổng mẻ tại 0x010)          (Phanh gấp PD4=PD5=1, OCR0A=0, chớp LED D8)</pre>`,
       tinkercad: {
-        parts: ["Toàn bộ linh kiện theo tab 'Sơ đồ chân chuẩn' (0 xung đột chân)"],
-        wiring: [["Lắp theo tab 'Sơ đồ chân chuẩn'", "Nối tiếp từ Bài 01–25", "Lệnh Serial: A (Auto), M (Manual), T30 (Đặt ngưỡng 30°C), S (Tắt khẩn cấp), C (Xóa lỗi)"]],
+        parts: [
+          "1 Arduino Uno R3 (ATmega328P 16 MHz)",
+          "1 IC cầu H L293D + 1 Động cơ DC (Mixer) + Nguồn pin 9V (nhớ nối chung GND!)",
+          "1 LED + Điện trở 220Ω tại D8 / PB0 (mô phỏng Bơm nạp Pump)",
+          "1 Nút nhấn duy nhất nối D2 (PD2 / INT0) và GND (Pull-up nội: ULS / E-Stop)"
+        ],
+        wiring: [
+          ["L293D Enable 1,2 (Chân 1)", "D6 (PD6 / OC0A)", "Timer0 Fast PWM 976 Hz (Soft-Start & 3 cấp tốc độ)"],
+          ["L293D IN1 (Chân 2) / IN2 (Chân 7)", "D4 (PD4) / D5 (PD5)", "Đảo chiều cánh khuấy CW ↔ CCW & Phanh động năng"],
+          ["LED Pump (+ qua 220Ω)", "D8 (PB0) xuống GND", "Sáng khi bơm nạp (PUMPING), chớp báo lỗi khi E-STOP"],
+          ["Nút nhấn ULS / E-STOP", "D2 (PD2 / INT0) và GND", "Đang bơm bấm = chạm ULS; đang khuấy bấm = E-STOP (khóa chống dội 300 ms)"],
+          ["Cáp USB (Serial Monitor 9600)", "D0 (RXD) / D1 (TXD)", "Lệnh: S (Start), X (Stop), 1/2/3 (Tốc độ PWM), R (Reset mẻ)"]
+        ],
         codeTinkercad: `#define F_CPU 16000000UL
 #include <avr/io.h>
 #include <avr/interrupt.h>
-#include <util/delay.h>
 #include <stdlib.h>
 
-#define LCD_ADDR 0x20
-#define EE_MAGIC 0xC4
+// Địa chỉ EEPROM (tránh 0x000 theo Mục 8.4.2 Datasheet để phòng sụt áp)
+#define EE_ADDR_MAGIC  0x010
+#define EE_ADDR_SPEED  0x011
+#define EE_ADDR_BATCH  0x012
+#define EE_MAGIC_VAL   0x5A
 
-volatile uint8_t auto_mode = 1, estop_flag = 0, tick_100ms = 0;
-volatile uint16_t timer_sec = 0;
-volatile char rx_buf[16]; volatile uint8_t rx_idx = 0, cmd_ready = 0;
+// Các trạng thái Máy trạng thái hữu hạn (FSM) của Bể Khuấy Trộn
+enum { ST_IDLE = 0, ST_PUMPING, ST_MIXING, ST_ESTOP };
 
-ISR(INT0_vect) { auto_mode ^= 1; }
-ISR(PCINT2_vect) { if (!(PIND & (1 << PD7))) { estop_flag = 1; PORTD |= (1<<PD4)|(1<<PD5); OCR0A = 0; } }
-ISR(TIMER1_COMPA_vect) { tick_100ms = 1; }
-ISR(USART_RX_vect) {
-    char c = UDR0; if (c == '\\r') return;
-    if (c == '\\n') { rx_buf[rx_idx] = '\\0'; rx_idx = 0; cmd_ready = 1; }
-    else if (rx_idx < 15) rx_buf[rx_idx++] = c;
+volatile uint8_t  state = ST_IDLE;
+volatile uint8_t  tick_50ms = 0;
+volatile uint8_t  btn_flag = 0;
+volatile uint8_t  lockout_ticks = 0; // Khóa chống dội 300ms (6 x 50ms) giữa ULS và E-STOP
+volatile char     rx_cmd = 0;
+
+// Bảng 3 cấp tốc độ khuấy (PWM 0..255): 1=Loãng(130), 2=Vừa(190), 3=Đặc(250)
+const uint8_t SPEED_PWM[3] = { 130, 190, 250 };
+
+// Ngắt INT0 (D2): nút đa năng (ULS khi đang bơm, E-STOP phanh gấp khi đang khuấy)
+ISR(INT0_vect) {
+    if (lockout_ticks > 0) return; // Chống dội cơ khí 300 ms
+    if (state == ST_MIXING) {
+        // An toàn phần cứng: phanh động năng NGAY TRONG ISR (< 2 us)
+        PORTD |= (1 << PD4) | (1 << PD5);
+        OCR0A = 0;
+        PORTB &= ~(1 << PB0);
+        state = ST_ESTOP;
+        lockout_ticks = 6;
+    } else if (state == ST_PUMPING) {
+        btn_flag = 1;
+        lockout_ticks = 6;
+    }
 }
 
-void uart_init(void) { UBRR0H = 0; UBRR0L = 103; UCSR0B = (1<<RXEN0)|(1<<TXEN0)|(1<<RXCIE0); UCSR0C = (1<<UCSZ01)|(1<<UCSZ00); }
-void uart_putc(char c) { while (!(UCSR0A & (1<<UDRE0))) {} UDR0 = c; }
+// Timer1 CTC mỗi 50 ms (System Tick 20 Hz)
+ISR(TIMER1_COMPA_vect) {
+    tick_50ms = 1;
+    if (lockout_ticks > 0) lockout_ticks--;
+}
+
+// Ngắt nhận lệnh USART0 từ PC (9600 bps, 8N1)
+ISR(USART_RX_vect) {
+    char c = UDR0;
+    if (c != '\\r' && c != '\\n') rx_cmd = c;
+}
+
+// ---------- USART0 thuần thanh ghi ----------
+void uart_init(void) {
+    UBRR0H = 0; UBRR0L = 103; // 9600 bps @ 16 MHz (Bảng 20-6, sai số +0.2%)
+    UCSR0B = (1 << RXEN0) | (1 << TXEN0) | (1 << RXCIE0);
+    UCSR0C = (1 << UCSZ01) | (1 << UCSZ00); // 8N1
+}
+void uart_putc(char c) { while (!(UCSR0A & (1 << UDRE0))) {} UDR0 = c; }
 void uart_puts(const char *s) { while (*s) uart_putc(*s++); }
-void uart_int(int32_t v) { char b[12]; ltoa(v, b, 10); uart_puts(b); }
+void uart_int(uint16_t v) { char b[8]; utoa(v, b, 10); uart_puts(b); }
 
-void adc_init(void) { ADMUX = (1<<REFS0); ADCSRA = (1<<ADEN)|(1<<ADPS2)|(1<<ADPS1)|(1<<ADPS0); }
-uint16_t adc_read(uint8_t ch) { ADMUX = (1<<REFS0)|(ch&7); ADCSRA |= (1<<ADSC); while (ADCSRA & (1<<ADSC)) {} return ADC; }
+// ---------- EEPROM thuần thanh ghi (Read-Before-Write Update) ----------
+uint8_t ee_read(uint16_t addr) {
+    while (EECR & (1 << EEPE)) {}
+    EEAR = addr;
+    EECR |= (1 << EERE);
+    return EEDR;
+}
+void ee_update(uint16_t addr, uint8_t data) {
+    if (ee_read(addr) == data) return; // Chỉ ghi khi khác để bảo vệ 100.000 chu kỳ
+    while (EECR & (1 << EEPE)) {}
+    EEAR = addr; EEDR = data;
+    uint8_t sreg = SREG; cli();
+    EECR |= (1 << EEMPE);
+    EECR |= (1 << EEPE); // Trong vòng 4 chu kỳ clock
+    SREG = sreg;
+}
 
-void spi_init(void) { DDRB |= (1<<PB2)|(1<<PB3)|(1<<PB5); PORTB |= (1<<PB2); SPCR = (1<<SPE)|(1<<MSTR)|(1<<SPR0); }
-void spi_bar(uint8_t lvl) { uint8_t m = (lvl >= 8) ? 0xFF : ((1 << lvl) - 1); PORTB &= ~(1<<PB2); SPDR = m; while (!(SPSR & (1<<SPIF))) {} PORTB |= (1<<PB2); }
-
-uint8_t ee_read(uint16_t a) { while (EECR & (1<<EEPE)) {} EEAR = a; EECR |= (1<<EERE); return EEDR; }
-void ee_write(uint16_t a, uint8_t d) { while (EECR & (1<<EEPE)) {} EEAR = a; EEDR = d; uint8_t s = SREG; cli(); EECR |= (1<<EEMPE); EECR |= (1<<EEPE); SREG = s; }
-
-void twi_init(void) { TWSR = 0; TWBR = 72; TWCR = (1<<TWEN); }
-void twi_start(void) { TWCR = (1<<TWINT)|(1<<TWSTA)|(1<<TWEN); while (!(TWCR & (1<<TWINT))) {} }
-void twi_stop(void)  { TWCR = (1<<TWINT)|(1<<TWSTO)|(1<<TWEN); }
-void twi_write(uint8_t d) { TWDR = d; TWCR = (1<<TWINT)|(1<<TWEN); while (!(TWCR & (1<<TWINT))) {} }
-void pcf_out(uint8_t b) { twi_start(); twi_write(LCD_ADDR<<1); twi_write(b|0x08); twi_stop(); }
-void lcd_nib(uint8_t n, uint8_t rs) { uint8_t d=(n&0xF0)|(rs?1:0); pcf_out(d|4); _delay_us(1); pcf_out(d&~4); _delay_us(50); }
-void lcd_cmd(uint8_t c) { lcd_nib(c&0xF0,0); lcd_nib(c<<4,0); }
-void lcd_dat(uint8_t c) { lcd_nib(c&0xF0,1); lcd_nib(c<<4,1); }
-void lcd_puts(const char *s) { while (*s) lcd_dat(*s++); }
-void lcd_int(int32_t v) { char b[12]; ltoa(v,b,10); lcd_puts(b); }
-void lcd_init(void) { _delay_ms(50); lcd_nib(0x30,0); _delay_ms(5); lcd_nib(0x30,0); _delay_us(150); lcd_nib(0x30,0); lcd_nib(0x20,0); lcd_cmd(0x28); lcd_cmd(0x0C); lcd_cmd(0x01); _delay_ms(2); }
+// ---------- Điều khiển cầu H L293D ----------
+void mixer_cw(void)    { PORTD |= (1 << PD4);  PORTD &= ~(1 << PD5); }
+void mixer_ccw(void)   { PORTD &= ~(1 << PD4); PORTD |=  (1 << PD5); }
+void mixer_brake(void) { PORTD |= (1 << PD4) | (1 << PD5); OCR0A = 0; }
 
 int main(void) {
-    DDRD |= (1<<PD4)|(1<<PD5)|(1<<PD6);
-    DDRD &= ~((1<<PD2)|(1<<PD7)); PORTD |= (1<<PD2)|(1<<PD7);
-    DDRB |= (1<<PB0); DDRB &= ~(1<<PB1); PORTB |= (1<<PB1);
+    // 1. GPIO: PD4, PD5, PD6 (L293D), PB0 (LED Pump), PD2 (Nút ULS/E-Stop Pull-up)
+    DDRD |= (1 << PD4) | (1 << PD5) | (1 << PD6);
+    DDRB |= (1 << PB0);
+    DDRD &= ~(1 << PD2); PORTD |= (1 << PD2);
+    mixer_brake();
+    PORTB &= ~(1 << PB0);
 
-    EICRA = (1<<ISC01); EIMSK = (1<<INT0);
-    PCICR |= (1<<PCIE2); PCMSK2 |= (1<<PCINT23);
-    TCCR0A = (1<<COM0A1)|(1<<WGM01)|(1<<WGM00); TCCR0B = (1<<CS01)|(1<<CS00);
-    // Timer1 CTC 100 ms (16MHz / (64 * 10Hz) - 1 = 24999)
-    TCCR1A = 0; TCCR1B = (1<<WGM12)|(1<<CS11)|(1<<CS10); OCR1A = 24999; TIMSK1 = (1<<OCIE1A);
-    uart_init(); adc_init(); spi_init(); twi_init(); lcd_init(); sei();
+    // 2. Timer0 Fast PWM Mode 3 (TOP=0xFF, Non-Inverting, Prescaler 64 -> ~976.56 Hz)
+    TCCR0A = (1 << COM0A1) | (1 << WGM01) | (1 << WGM00);
+    TCCR0B = (1 << CS01) | (1 << CS00);
+    OCR0A  = 0;
 
-    uint8_t temp_thresh = 25;
-    if (ee_read(0) == EE_MAGIC) { auto_mode = ee_read(1); temp_thresh = ee_read(2); }
-    else { ee_write(0, EE_MAGIC); ee_write(1, 1); ee_write(2, 25); }
+    // 3. Timer1 CTC Mode 4: nhịp 50 ms (16MHz / (64 * 20Hz) - 1 = 12499)
+    TCCR1A = 0;
+    TCCR1B = (1 << WGM12) | (1 << CS11) | (1 << CS10);
+    OCR1A  = 12499;
+    TIMSK1 = (1 << OCIE1A);
 
-    uint8_t last_mode = auto_mode, sec_div = 0, ui_div = 0, btn_lock = 0, timer_on = 0;
-    uart_puts("=== QUAT THONG MINH (10 NGOAI VI) ===\\nLenh: A, M, T30, S, C\\n");
+    // 4. Ngắt ngoài INT0 cạnh xuống (xóa cờ rác EIFR trước khi mở EIMSK)
+    EICRA = (1 << ISC01);
+    EIFR  = (1 << INTF0);
+    EIMSK = (1 << INT0);
+
+    // 5. USART0 & Khôi phục cấu hình từ EEPROM
+    uart_init();
+    uint8_t speed_lvl = 1; // 0=Cấp 1, 1=Cấp 2, 2=Cấp 3
+    uint8_t batch_cnt = 0;
+    if (ee_read(EE_ADDR_MAGIC) == EE_MAGIC_VAL) {
+        speed_lvl = ee_read(EE_ADDR_SPEED); if (speed_lvl > 2) speed_lvl = 1;
+        batch_cnt = ee_read(EE_ADDR_BATCH);
+    } else {
+        ee_update(EE_ADDR_MAGIC, EE_MAGIC_VAL);
+        ee_update(EE_ADDR_SPEED, speed_lvl);
+        ee_update(EE_ADDR_BATCH, 0);
+    }
+
+    sei(); // Mở ngắt toàn cục sau khi tất cả ngoại vi đã sẵn sàng
+
+    uart_puts("=== BE KHUAY TRON CHAT LONG (ATmega328P - Hinh 14.7) ===\\n");
+    uart_puts("Lenh PC: S=Start bom | X=E-Stop | 1/2/3=Toc do | R=Reset me\\n");
+    uart_puts("Da phuc hoi EEPROM -> Cap toc do: "); uart_int(speed_lvl + 1);
+    uart_puts(" | Tong so me: "); uart_int(batch_cnt); uart_puts("\\n\\n");
+
+    uint16_t mix_ticks = 0; // Đếm nhịp 50 ms trong chu trình T1 (210 ticks = 10.5 s)
+    uint8_t  cur_pwm = 0, blink_div = 0, estop_printed = 0;
 
     while (1) {
-        if (cmd_ready) {
-            cmd_ready = 0; char c = rx_buf[0];
-            if (c == 'A' || c == 'a') auto_mode = 1;
-            else if (c == 'M' || c == 'm') auto_mode = 0;
-            else if (c == 'T' || c == 't') { int v = atoi((const char *)&rx_buf[1]); if (v >= 15 && v <= 40) { temp_thresh = (uint8_t)v; ee_write(2, temp_thresh); } }
-            else if (c == 'S' || c == 's') estop_flag = 1;
-            else if (c == 'C' || c == 'c') { estop_flag = 0; timer_on = 0; PORTB &= ~(1<<PB0); }
-        }
-        if (tick_100ms) {
-            tick_100ms = 0;
-            // Nut TIMER D9 (+10s)
-            if (!(PINB & (1<<PB1))) { if (!btn_lock) { timer_sec += 10; timer_on = 1; btn_lock = 1; } } else btn_lock = 0;
-            if (++sec_div >= 10) { sec_div = 0; if (timer_on && timer_sec > 0) timer_sec--; }
-
-            // Luu EEPROM neu che do thay doi
-            if (auto_mode != last_mode) { last_mode = auto_mode; ee_write(1, auto_mode); }
-
-            int16_t tempC = (int16_t)((((int32_t)adc_read(0) * 5000L) / 1023L - 500L) / 10L);
-            uint8_t pwm = 0;
-
-            if (estop_flag || (timer_on && timer_sec == 0)) {
-                PORTD |= (1<<PD4)|(1<<PD5); OCR0A = 0;
-                if (estop_flag) PORTB |= (1<<PB0); else PORTB &= ~(1<<PB0);
-            } else {
-                PORTD |= (1<<PD4); PORTD &= ~(1<<PD5);
-                if (tempC > 45) PORTB |= (1<<PB0); else PORTB &= ~(1<<PB0);
-                if (auto_mode) {
-                    if (tempC >= temp_thresh) { int16_t p = 80 + (tempC - temp_thresh) * 9; pwm = (p > 255) ? 255 : (uint8_t)p; }
-                } else {
-                    pwm = (uint8_t)(adc_read(1) >> 2);
-                }
-                OCR0A = pwm;
+        // Xử lý lệnh nhận từ PC qua USART0
+        if (rx_cmd) {
+            char c = rx_cmd; rx_cmd = 0;
+            if ((c == 'S' || c == 's') && (state == ST_IDLE || state == ST_ESTOP)) {
+                mixer_brake();
+                PORTB |= (1 << PB0); // Bật LED Pump nạp chất lỏng
+                state = ST_PUMPING;
+                estop_printed = 0;
+                lockout_ticks = 6;
+                uart_puts("[PUMPING] Dang bom nap dich (LED D8 SANG). Bam nut D2 de gia lap cham ULS...\\n");
+            } else if (c == 'X' || c == 'x') {
+                mixer_brake();
+                PORTB &= ~(1 << PB0);
+                state = ST_ESTOP;
+                estop_printed = 0;
+            } else if (c >= '1' && c <= '3') {
+                speed_lvl = (uint8_t)(c - '1');
+                ee_update(EE_ADDR_SPEED, speed_lvl);
+                uart_puts("[SPEED] Dat cap khuay "); uart_int(speed_lvl + 1);
+                uart_puts(" (PWM="); uart_int(SPEED_PWM[speed_lvl]); uart_puts(") - Da luu EEPROM\\n");
+            } else if (c == 'R' || c == 'r') {
+                batch_cnt = 0; ee_update(EE_ADDR_BATCH, 0);
+                uart_puts("[EEPROM] Da dat lai tong so me = 0\\n");
             }
-            spi_bar((uint8_t)(((uint16_t)OCR0A * 8) / 255));
+        }
 
-            if (++ui_div >= 3) {
-                ui_div = 0; lcd_cmd(0x80);
-                if (estop_flag) { lcd_puts("E-STOP DA KHOA! "); }
-                else {
-                    lcd_puts("T:"); lcd_int(tempC); lcd_puts("C ");
-                    lcd_puts(auto_mode ? "AUTO " : "MAN  ");
-                    lcd_puts("N:"); lcd_int(temp_thresh); lcd_puts(" ");
+        // Chuyển trạng thái PUMPING -> MIXING khi bấm nút ULS (D2)
+        if (btn_flag) {
+            btn_flag = 0;
+            if (state == ST_PUMPING) {
+                PORTB &= ~(1 << PB0); // Ngắt bơm Pump ngay lập tức
+                mix_ticks = 0;
+                cur_pwm = 60;         // Khởi điểm Soft-Start
+                mixer_cw();
+                state = ST_MIXING;
+                uart_puts("[ULS -> MIXING] Be day! Tat Pump, bat dau khuay T1=10s (5s CW -> 5s CCW)\\n");
+            }
+        }
+
+        // Xử lý nhịp nền chính xác 50 ms từ Timer1 CTC
+        if (tick_50ms) {
+            tick_50ms = 0;
+
+            if (state == ST_ESTOP) {
+                if (!estop_printed) {
+                    estop_printed = 1;
+                    uart_puts("[E-STOP] PHANH DONG NANG KHAN CAP! Gui 'S' tu PC de khoi dong lai.\\n");
                 }
-                lcd_cmd(0xC0);
-                lcd_puts("GIO:"); lcd_int((OCR0A * 100L) / 255); lcd_puts("% ");
-                lcd_puts("H:"); lcd_int(timer_sec); lcd_puts("s   ");
-                uart_int(tempC); uart_putc(','); uart_int((OCR0A * 100L) / 255); uart_putc('\\n');
+                if (++blink_div >= 6) { blink_div = 0; PORTB ^= (1 << PB0); } // Chớp LED báo lỗi
+            } else if (state == ST_MIXING) {
+                uint8_t target_pwm = SPEED_PWM[speed_lvl];
+                mix_ticks++;
+
+                if (mix_ticks <= 100) {
+                    // 0.0s .. 5.0s: Khởi động mềm Soft-Start & Khuấy thuận CW
+                    mixer_cw();
+                    if (cur_pwm + 10 < target_pwm) cur_pwm += 10; else cur_pwm = target_pwm;
+                    OCR0A = cur_pwm;
+                    if (mix_ticks == 1) uart_puts("  -> Pha 1 (0..5s): Soft-Start & Khuay thuan CW\\n");
+                } else if (mix_ticks <= 110) {
+                    // 5.0s .. 5.5s: Phanh ngắn 0.5s bảo vệ cầu H trước khi đảo chiều
+                    mixer_brake();
+                    cur_pwm = 60;
+                    if (mix_ticks == 101) uart_puts("  -> Pha chuyen tiep (0.5s): Phanh ngan chong soc dong\\n");
+                } else if (mix_ticks <= 210) {
+                    // 5.5s .. 10.5s: Khởi động mềm & Khuấy nghịch CCW chống lắng cặn
+                    mixer_ccw();
+                    if (cur_pwm + 10 < target_pwm) cur_pwm += 10; else cur_pwm = target_pwm;
+                    OCR0A = cur_pwm;
+                    if (mix_ticks == 111) uart_puts("  -> Pha 2 (5s): Soft-Start & Khuay nghich CCW\\n");
+                } else {
+                    // Hoàn thành chu trình T1 -> Tự dừng & lưu tổng số mẻ vào EEPROM
+                    mixer_brake();
+                    state = ST_IDLE;
+                    batch_cnt++;
+                    ee_update(EE_ADDR_BATCH, batch_cnt);
+                    uart_puts("[DONE] Hoan thanh me khuay! Tong so me luu EEPROM = ");
+                    uart_int(batch_cnt);
+                    uart_puts("\\nGui 'S' de bat dau me moi.\\n\\n");
+                }
             }
         }
     }
 }`,
-        codeMicrochip: `// 100% chuẩn AVR-GCC — biên dịch thẳng trên Microchip Studio!`,
+        codeMicrochip: `// 100% chuẩn AVR-GCC bare-metal (int main) — biên dịch trực tiếp trên Microchip Studio hoặc chạy ngay trên Tinkercad!`,
         checks: [
-          "Ở chế độ AUTO: kéo cảm biến TMP36 tăng từ 25°C lên 45°C, quạt quay nhanh dần, thanh 8 LED SPI sáng dâng theo mức gió, LCD hiện T:..C AUTO.",
-          "Bấm nút MODE (D2): chuyển sang MAN, vặn biến trở A1 chỉnh tốc độ quạt bằng tay; bấm Reset vẫn nhớ chế độ cuối trong EEPROM.",
-          "Bấm nút TIMER (D9): cộng thêm 10 giây đếm ngược trên LCD; bấm E-Stop (D7): quạt phanh dừng ngay lập tức."
+          "Mở Serial Monitor (9600 baud), gửi 'S': LED Pump (D8) sáng báo trạng thái PUMPING.",
+          "Bấm nút nhấn D2 (giả lập chạm cảm biến ULS): LED Pump tắt ngay, động cơ DC Mixer khởi động mềm quay thuận 5s → phanh ngắn 0.5s → đảo chiều quay nghịch 5s → tự dừng và tăng bộ đếm mẻ lưu vào EEPROM.",
+          "Thử gửi '1', '2', '3' để đổi tốc độ khuấy (và nhấn Reset xem chip còn nhớ tốc độ & số mẻ trong EEPROM không).",
+          "Đang lúc Mixer quay, bấm nút D2 (hoặc gửi 'X'): động cơ phanh đứng ngay lập tức và LED D8 chớp cảnh báo E-STOP."
         ]
       },
       quiz: {
-        q: "Trong hệ thống Quạt Thông minh, tại sao ta lưu auto_mode và temp_thresh vào EEPROM mỗi khi chúng thay đổi?",
-        options: ["Để khi mất điện hoặc nhấn Reset, quạt vẫn nhớ chế độ và ngưỡng nhiệt cũ", "Để làm quạt quay nhanh hơn", "Để tăng tốc độ Serial", "Vì RAM không lưu được số"],
+        q: "Trong hệ thống Bể Khuấy Trộn dùng 1 nút nhấn D2 (kiêm ULS và E-STOP), vì sao cần biến lockout_ticks = 6 (300 ms) từ Timer1?",
+        options: ["Để chặn dội phím cơ khí ngay sau khi bấm giả lập ULS, tránh ngắt INT0 nổ 2 lần làm hệ thống vừa sang MIXING đã nhảy sang E-STOP", "Để làm động cơ quay nhanh hơn", "Để tăng tốc độ Baud UART", "Vì EEPROM cần chờ 300 ms"],
         answer: 0,
-        explain: "Chính xác!"
+        explain: "Chính xác! Cửa sổ khóa chống dội 300 ms dùng nhịp Timer1 (không dùng delay trong ISR) là kỹ thuật chuẩn của kỹ sư nhúng."
       }
     }
   ]

@@ -191,6 +191,18 @@ window.DatasheetUI = (() => {
           ${g.core.map(p => `<p>${esc(p)}</p>`).join("")}
         </div>
 
+        ${g.decisions && g.decisions.length ? `
+          <h3 class="guide-subhead">Góc nhìn kỹ sư: Tại sao chọn cấu hình này mà không chọn phương án khác?</h3>
+          <div class="guide-decisions">
+            ${g.decisions.map(d => `
+              <div class="guide-decision-item">
+                <div class="guide-decision-choice">${esc(d.choice)}</div>
+                <p class="guide-decision-why">${esc(d.why)}</p>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
+
         ${g.points && g.points.length ? `
           <h3 class="guide-subhead">Phân tích thanh ghi, bit và công thức trọng tâm</h3>
           <dl class="guide-points">

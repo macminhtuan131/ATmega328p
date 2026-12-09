@@ -109,7 +109,7 @@
       <div class="sidebar-section-label">Mục lục chính</div>
       <a href="#overview" class="nav-item ${route === "overview" ? "active" : ""}">
         <span class="nav-num">${ICONS.home}</span>
-        <span><span class="nav-title">Tổng quan và 10 ngoại vi</span><span class="nav-sub">Dự án Quạt Thông minh</span></span>
+        <span><span class="nav-title">Tổng quan và 10 ngoại vi</span><span class="nav-sub">Dự án Bể Khuấy Trộn</span></span>
       </a>
       <a href="#datasheet" class="nav-item ${route === "datasheet" || route.startsWith("ds/") ? "active" : ""}">
         <span class="nav-num">${ICONS.book}</span>
@@ -198,7 +198,7 @@
       <header class="page-header">
         <h1>Thực hành ATmega328P theo Datasheet gốc</h1>
         <p class="page-desc">
-          Giải thích bản chất phần cứng và từng thanh ghi bằng tiếng Việt dễ hiểu, rút trích trực tiếp từ <code>ATmega328P.pdf</code> (Microchip DS40002061B) kèm trích dẫn nguồn theo từng mục, bảng, trang và 26 bài thực hành Tinkercad / Microchip Studio cho dự án Quạt Làm mát Thông minh.
+          Giải thích bản chất phần cứng và từng thanh ghi bằng tiếng Việt dễ hiểu, rút trích trực tiếp từ <code>ATmega328P.pdf</code> (Microchip DS40002061B) kèm trích dẫn nguồn theo từng mục, bảng, trang và 26 bài thực hành Tinkercad / Microchip Studio để hoàn thiện dự án <strong>Bể Khuấy Trộn Chất Lỏng</strong> (số hóa mạch rơ-le Mục 4.5 / Hình 14.7).
         </p>
         <p class="page-meta-line">
           Tiến độ hiện tại: <strong>${doneLessons}/${data.lessons.length} bài</strong> hoàn thành checklist · Tài liệu đối chiếu: <strong>158 trang gốc DS40002061B</strong> · Nhấn <code>Ctrl K</code> để tra nhanh thanh ghi hoặc bit.
@@ -211,7 +211,7 @@
       </header>
 
       <section class="section-block flush-top">
-        <h2>Bản đồ 10 ngoại vi trong dự án Quạt Thông minh</h2>
+        <h2>Bản đồ 10 ngoại vi trong dự án Bể Khuấy Trộn Chất Lỏng</h2>
         <p class="section-intro">Chọn từng ngoại vi bên dưới để mở ngay bài thực hành bare-metal C và đoạn trích Datasheet gốc tương ứng.</p>
         <div class="matrix-grid">
           ${data.peripherals.map(p => {
@@ -251,7 +251,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Chân ATmega328P</th><th>Chân Arduino Uno</th><th>Ngoại vi</th><th>Vai trò trong Quạt Thông minh</th></tr>
+              <tr><th>Chân ATmega328P</th><th>Chân Arduino Uno</th><th>Ngoại vi</th><th>Vai trò trong Bể Khuấy Trộn</th></tr>
             </thead>
             <tbody>
               ${data.masterPinout.map(row => `
@@ -529,7 +529,7 @@
         <a href="#pinout" class="cmd-hit"><div><strong>Sơ đồ chân chuẩn ATmega328P</strong><small>Phân bổ không xung đột giữa 10 ngoại vi</small></div><span class="cmd-tag">Pinout</span></a>
         <a href="#lesson-9" class="cmd-hit"><div><strong>Bài 09: TCCR0A (Fast PWM)</strong><small>Tables 15-2..15-8 và Oscilloscope Tinkercad</small></div><span class="cmd-tag">PWM</span></a>
         <a href="#lesson-12" class="cmd-hit"><div><strong>Bài 12: EICRA và INT0</strong><small>Tables 13-1, 13-2 và External Interrupt</small></div><span class="cmd-tag">INT</span></a>
-        <a href="#lesson-26" class="cmd-hit"><div><strong>Bài 26: Dự án Quạt Thông minh</strong><small>Tổng hợp hoàn chỉnh 10 ngoại vi</small></div><span class="cmd-tag">BTL</span></a>
+        <a href="#lesson-26" class="cmd-hit"><div><strong>Bài 26: Dự án Bể Khuấy Trộn Chất Lỏng</strong><small>Nâng cấp Hình 14.7 · 1 DC Motor + LED Pump + 1 Nút INT0 + USART + EEPROM</small></div><span class="cmd-tag">BTL</span></a>
       `;
       cmdResults.querySelectorAll("a").forEach(a => a.addEventListener("click", closeCmd));
       return;

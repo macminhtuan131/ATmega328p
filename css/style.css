@@ -983,10 +983,36 @@ code {
 }
 
 .guide-subhead {
-  margin: 22px 0 10px;
+  margin: 24px 0 12px;
   font-size: var(--fs-body);
   font-weight: 700;
   color: var(--ink);
+}
+
+.guide-decisions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 72ch;
+}
+
+.guide-decision-item {
+  padding: 12px 16px;
+  background: var(--bg-rail);
+  border-left: 3px solid var(--accent);
+}
+
+.guide-decision-choice {
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.guide-decision-why {
+  font-size: var(--fs-body);
+  color: var(--ink-2);
+  line-height: 1.65;
 }
 
 .guide-points {
