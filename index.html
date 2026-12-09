@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Học ATmega328P trực tiếp từ Datasheet gốc DS40002061B: 10 ngoại vi, 26 bài thực hành Tinkercad & Microchip Studio, dự án Quạt Làm mát Thông minh.">
-  <title>Xưởng Nhúng · ATmega328P Datasheet-First Workbench</title>
+  <meta name="description" content="Học ATmega328P trực tiếp từ Datasheet gốc DS40002061B: 10 ngoại vi, 26 bài thực hành Tinkercad và Microchip Studio, dự án Quạt Làm mát Thông minh.">
+  <title>Xưởng Nhúng ATmega328P: Thực hành theo Datasheet DS40002061B</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,12 +19,9 @@
         </button>
         <a href="#overview" class="brand" id="brand-link">
           <span class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
           </span>
-          <span class="brand-text">
-            <strong>Xưởng Nhúng · ATmega328P</strong>
-            <small>DS40002061B Verbatim · Quạt Thông minh</small>
-          </span>
+          <span class="brand-title">Xưởng Nhúng ATmega328P</span>
         </a>
       </div>
 
@@ -32,7 +29,7 @@
         <a href="#overview" data-nav="overview">Tổng quan</a>
         <a href="#datasheet" data-nav="datasheet">Datasheet gốc</a>
         <a href="#pinout" data-nav="pinout">Sơ đồ chân</a>
-        <a href="#lesson-1" data-nav="lessons">26 Bài thực hành</a>
+        <a href="#lesson-1" data-nav="lessons">26 bài thực hành</a>
       </nav>
 
       <div class="top-tools">
@@ -64,7 +61,7 @@
       <div class="cmd-input-row">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input type="search" id="cmd-input" placeholder="Gõ tên thanh ghi (TCCR0A, EICRA, ADCSRA...), bit (WGM12, PUD...) hoặc tên bài..." autocomplete="off">
-        <button class="cmd-esc" id="cmd-close" type="button">ESC</button>
+        <button class="cmd-esc" id="cmd-close" type="button">Esc</button>
       </div>
       <div class="cmd-results" id="cmd-results"></div>
     </div>
@@ -75,7 +72,7 @@
     <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Xem sơ đồ Datasheet">
       <div class="lightbox-bar">
         <span id="lightbox-title" class="lightbox-title"></span>
-        <div style="display:flex;gap:8px;align-items:center">
+        <div class="lightbox-actions">
           <a id="lightbox-pdf" class="btn secondary small" href="#" target="_blank" rel="noopener">Mở PDF gốc ↗</a>
           <button class="icon-btn" id="lightbox-close" type="button" aria-label="Đóng">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -83,7 +80,7 @@
         </div>
       </div>
       <div class="lightbox-body">
-        <img id="lightbox-img" src="" alt="Datasheet Diagram">
+        <img id="lightbox-img" src="" alt="Sơ đồ gốc từ Datasheet ATmega328P">
       </div>
     </div>
   </div>

@@ -111,11 +111,11 @@ window.DatasheetUI = (() => {
   function renderFigureCards(figs, pdfUrl) {
     if (!figs.length) return "";
     return `
-      <h4 class="ds-h3">Sơ đồ khối &amp; Biểu đồ thời gian gốc từ PDF (bấm ảnh để phóng to)</h4>
+      <h4 class="ds-h3">Sơ đồ khối và biểu đồ thời gian gốc từ PDF (bấm ảnh để phóng to)</h4>
       <div class="ds-figures">
         ${figs.map(f => `
           <div class="ds-fig-card">
-            <button type="button" class="ds-fig-thumb" data-lightbox-src="${f.src}" data-lightbox-title="DS40002061B — Page ${f.page}" data-lightbox-pdf="${pdfUrl}#page=${f.page}">
+            <button type="button" class="ds-fig-thumb" data-lightbox-src="${f.src}" data-lightbox-title="DS40002061B · Page ${f.page}" data-lightbox-pdf="${pdfUrl}#page=${f.page}">
               <img src="${f.src}" alt="ATmega328P Datasheet Page ${f.page}" loading="lazy">
             </button>
             <div class="ds-fig-cap">
@@ -144,7 +144,7 @@ window.DatasheetUI = (() => {
       if (it.type === "h2" || it.type === "h3") {
         capturing = matchPrefix(it.sec);
         if (capturing && it.page !== lastPage) {
-          result.push({ type: "page_marker", page: it.page, label: `DS40002061B — Page ${it.page}` });
+          result.push({ type: "page_marker", page: it.page, label: `DS40002061B · Page ${it.page}` });
           lastPage = it.page;
         }
       }
@@ -197,18 +197,19 @@ window.DatasheetUI = (() => {
           <div class="ds-topbar">
             <div>
               <div class="ds-source-title">${esc(ch.sec)} · ${esc(ref.label || ch.title)}</div>
-              <div style="font-size:12px;color:var(--muted);margin-top:2px">
-                ${esc(db.source)} · <strong>${regCount}</strong> thanh ghi · <strong>${tblCount}</strong> bảng · <strong>${noteCount}</strong> Note/Caution
+              <div class="ds-source-meta">
+                ${esc(db.source)} · ${regCount} thanh ghi · ${tblCount} bảng · ${noteCount} Note/Caution
               </div>
             </div>
-            <div style="display:flex;gap:7px;flex-wrap:wrap">
-              <a class="btn secondary small" href="${db.pdfUrl}#page=${firstPage}" target="_blank" rel="noopener">Mở PDF (p.${firstPage}) ↗</a>
-              <a class="btn secondary small" href="#ds/${ch.id}">Trọn bộ ${esc(ch.sec)} →</a>
+            <div class="ds-topbar-links">
+              <a class="text-link" href="${db.pdfUrl}#page=${firstPage}" target="_blank" rel="noopener">Mở PDF (p.${firstPage}) ↗</a>
+              <a class="text-link" href="#ds/${ch.id}">Trọn bộ ${esc(ch.sec)} →</a>
             </div>
           </div>
           ${headings.length > 1 ? `
-            <div class="ds-sec-pills">
-              ${headings.map(h => `<button type="button" class="ds-toc-pill" data-jump="sec-${esc(h.sec)}">${esc(h.sec)}</button>`).join("")}
+            <div class="ds-sec-nav">
+              <span class="ds-sec-nav-label">Đi nhanh tới mục:</span>
+              ${headings.map(h => `<button type="button" class="ds-toc-link" data-jump="sec-${esc(h.sec)}">${esc(h.sec)}</button>`).join("")}
             </div>
           ` : ""}
           <div class="ds-body">
@@ -226,38 +227,34 @@ window.DatasheetUI = (() => {
 
     if (!ch) {
       mainEl.innerHTML = `
-        <section class="hero-card">
-          <span class="eyebrow">Microchip Official Documentation · DS40002061B (2020)</span>
-          <h1>Thư viện Datasheet ATmega328P Toàn văn</h1>
-          <p class="lead">
-            Trích xuất nguyên văn 100% từ file <code>ATmega328P.pdf</code> — giữ trọn vẹn
-            <strong>60 sơ đồ bit thanh ghi</strong>, <strong>85 bảng chân lý/chế độ/Baud/Status Code</strong>,
-            <strong>42 chú ý (Note/Caution)</strong> và <strong>22 trang sơ đồ PDF gốc</strong>.
+        <header class="page-header">
+          <h1>Thư viện Datasheet ATmega328P toàn văn</h1>
+          <p class="page-desc">
+            Trích xuất nguyên văn 100% từ <code>ATmega328P.pdf</code> (Microchip DS40002061B), giữ trọn 60 sơ đồ bit thanh ghi, 85 bảng chân lý và chế độ, 42 chú ý Note/Caution và 22 trang sơ đồ PDF gốc.
           </p>
           <div class="ds-search-bar">
-            <input type="search" id="ds-search-input" placeholder="Tìm nhanh thanh ghi, bit, bảng hoặc chú ý (vd: TCCR0A, WGM12, ADCSRA, PUD, TWINT, EEMPE, SS)...">
+            <input type="search" id="ds-search-input" placeholder="Tìm nhanh thanh ghi, bit, bảng hoặc chú ý (vd: TCCR0A, WGM12, ADCSRA, PUD, TWINT, EEMPE)...">
             <a class="btn primary" href="${db.pdfUrl}" target="_blank" rel="noopener">Mở PDF gốc ↗</a>
           </div>
           <div id="ds-search-results"></div>
-        </section>
+        </header>
 
-        <section class="card">
-          <h2>Danh mục 13 Chương cốt lõi (158 trang nguyên văn)</h2>
-          <div class="grid-2">
+        <section class="section-block flush-top">
+          <h2>Danh mục 13 chương cốt lõi (158 trang nguyên văn)</h2>
+          <div class="matrix-grid">
             ${db.chapters.map(c => {
               const regs = c.items.filter(x => x.type === "reg_card").length;
               const tbls = c.items.filter(x => x.type === "table").length;
               const notes = c.items.filter(x => x.type === "note").length;
               return `
-                <a href="#ds/${c.id}" class="periph-card">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                    <span class="badge accent">${esc(c.sec)}</span>
-                    <span style="font:700 11.5px var(--mono);color:var(--muted)">${esc(c.pageRange)} (${c.pages.length} tr.)</span>
+                <a href="#ds/${c.id}" class="matrix-item">
+                  <div class="matrix-item-head">
+                    <span class="matrix-item-title">${esc(c.sec)} · ${esc(c.viTitle)}</span>
+                    <span class="matrix-item-meta">${esc(c.pageRange)}</span>
                   </div>
-                  <h3 style="margin-top:9px">${esc(c.viTitle)}</h3>
-                  <p>${esc(c.title)}</p>
-                  <div class="periph-app" style="color:var(--accent);font:600 12px var(--mono)">
-                    ${regs} thanh ghi · ${tbls} bảng · ${notes} Note · ${c.figures.length} sơ đồ →
+                  <p class="matrix-item-desc">${esc(c.title)}</p>
+                  <div class="matrix-item-foot">
+                    ${regs} thanh ghi · ${tbls} bảng · ${notes} Note · ${c.figures.length} sơ đồ
                   </div>
                 </a>
               `;
@@ -287,22 +284,22 @@ window.DatasheetUI = (() => {
           if (hits.length >= 25) break;
         }
         if (!hits.length) {
-          out.innerHTML = `<p style="color:var(--muted);font-size:14px">Không tìm thấy "${esc(q)}" trong 13 chương Datasheet.</p>`;
+          out.innerHTML = `<p style="color:var(--muted);margin-top:12px">Không tìm thấy "${esc(q)}" trong 13 chương Datasheet.</p>`;
           return;
         }
         const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig");
         out.innerHTML = `
-          <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Tìm thấy ${hits.length}${hits.length === 25 ? "+" : ""} kết quả khớp <strong>${esc(q)}</strong>:</div>
+          <div style="font-size:var(--fs-sm);color:var(--muted);margin:14px 0 6px">Tìm thấy ${hits.length}${hits.length === 25 ? "+" : ""} kết quả khớp <strong>${esc(q)}</strong>:</div>
           ${hits.map(h => {
             const idx = h.txt.toLowerCase().indexOf(ql);
             const snippet = h.txt.slice(Math.max(0, idx - 60), idx + 180);
             return `
               <div class="ds-search-hit">
                 <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px">
-                  <a href="#ds/${h.ch.id}" style="font-weight:700;color:var(--accent)">${esc(h.ch.viTitle)}</a>
-                  <a href="${db.pdfUrl}#page=${h.it.page}" target="_blank" rel="noopener" style="font:700 12px var(--mono);color:var(--muted)">p.${h.it.page} ↗</a>
+                  <a href="#ds/${h.ch.id}" class="text-link">${esc(h.ch.viTitle)}</a>
+                  <a href="${db.pdfUrl}#page=${h.it.page}" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:var(--fs-sm);color:var(--muted)">p.${h.it.page} ↗</a>
                 </div>
-                <div style="font-size:13px;color:var(--ink-2)">${esc(snippet).replace(re, "<mark>$1</mark>")}</div>
+                <div style="font-size:var(--fs-sm);color:var(--ink-2)">${esc(snippet).replace(re, "<mark>$1</mark>")}</div>
               </div>
             `;
           }).join("")}
@@ -312,28 +309,28 @@ window.DatasheetUI = (() => {
     }
 
     mainEl.innerHTML = `
-      <section class="hero-card">
-        <span class="eyebrow">${esc(db.source)} · ${esc(ch.sec)} (${esc(ch.pageRange)})</span>
+      <header class="page-header">
         <h1>${esc(ch.viTitle)}</h1>
-        <p class="lead">${esc(ch.title)} — Toàn văn không lược bỏ (${ch.pages.length} trang gốc).</p>
-        <div class="btn-row">
-          <a href="#datasheet" class="btn secondary">← Thư viện 13 Chương</a>
+        <p class="page-desc">${esc(ch.title)} (${esc(ch.sec)}, ${esc(ch.pageRange)}, ${ch.pages.length} trang nguyên văn DS40002061B).</p>
+        <div class="action-row">
           <a href="${db.pdfUrl}#page=${ch.pages[0]}" target="_blank" rel="noopener" class="btn primary">Mở PDF gốc (p.${ch.pages[0]}) ↗</a>
+          <a href="#datasheet" class="text-link">← Quay lại thư viện 13 chương</a>
         </div>
         ${ch.sections.length ? `
-          <div class="tag-row">
-            ${ch.sections.map(s => `<button type="button" class="ds-toc-pill" data-jump="sec-${esc(s.sec)}">${esc(s.sec)}</button>`).join("")}
+          <div class="ds-sec-nav" style="border-bottom:none;margin:14px 0 0;padding-bottom:0">
+            <span class="ds-sec-nav-label">Mục lục chương:</span>
+            ${ch.sections.map(s => `<button type="button" class="ds-toc-link" data-jump="sec-${esc(s.sec)}">${esc(s.sec)}</button>`).join("")}
           </div>
         ` : ""}
-      </section>
+      </header>
 
       ${ch.figures.length ? `
-        <section class="card">
+        <section class="section-block flush-top">
           ${renderFigureCards(ch.figures, db.pdfUrl)}
         </section>
       ` : ""}
 
-      <section class="card" style="padding:0;overflow:hidden">
+      <section class="section-block ${ch.figures.length ? "" : "flush-top"}">
         <div class="ds-body">
           ${ch.items.map(it => renderItem(it, db.pdfUrl)).join("")}
         </div>
