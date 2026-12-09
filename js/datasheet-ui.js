@@ -176,49 +176,136 @@ window.DatasheetUI = (() => {
     return { regs, tbls, notes };
   }
 
-  function renderLessonDatasheet(refs) {
-    const db = getDB();
-    if (!refs || !refs.length || !db.chapters.length) return "";
+  function renderLessonGuide(lessonId) {
+    const guides = window.LessonGuides || {};
+    const g = lessonId ? guides[lessonId] : null;
+    if (!g) return "";
 
-    return refs.map((ref, idx) => {
+    return `
+      <section class="section-block flush-top guide-section">
+        <div class="guide-head">
+          <h2>Giải thích dễ hiểu theo Datasheet ATmega328P</h2>
+          <p class="guide-citation-line">Nguồn đối chiếu: <strong>${esc(g.citation)}</strong></p>
+        </div>
+        <div class="guide-prose">
+          ${g.core.map(p => `<p>${esc(p)}</p>`).join("")}
+        </div>
+
+        ${g.points && g.points.length ? `
+          <h3 class="guide-subhead">Phân tích thanh ghi, bit và công thức trọng tâm</h3>
+          <dl class="guide-points">
+            ${g.points.map(pt => `
+              <div class="guide-point-row">
+                <dt>
+                  <code>${esc(pt.term)}</code>
+                  <span class="guide-point-ref">${esc(pt.ref)}</span>
+                </dt>
+                <dd>${esc(pt.desc)}</dd>
+              </div>
+            `).join("")}
+          </dl>
+        ` : ""}
+
+        ${g.pitfalls && g.pitfalls.length ? `
+          <div class="guide-pitfalls">
+            <div class="guide-pitfalls-title">Lưu ý quan trọng rút từ Note / Caution trong Datasheet</div>
+            <ul>
+              ${g.pitfalls.map(item => `<li>${esc(item)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : ""}
+      </section>
+    `;
+  }
+
+  function renderLessonDatasheet(refs, lessonId) {
+    const db = getDB();
+    const guideHtml = renderLessonGuide(lessonId);
+    if (!refs || !refs.length || !db.chapters.length) return guideHtml;
+
+    const slicedRefs = refs.map((ref, idx) => {
       const { ch, items } = sliceChapter(ref.chapter, ref.sections);
-      if (!ch) return "";
+      if (!ch) return null;
       const firstPage = items.find(x => x.page)?.page || ch.pages[0];
-      const regCount = items.filter(x => x.type === "reg_card").length;
+      const regCards = items.filter(x => x.type === "reg_card");
       const tblCount = items.filter(x => x.type === "table").length;
       const noteCount = items.filter(x => x.type === "note").length;
       const headings = items.filter(x => x.type === "h2" || x.type === "h3");
       const figs = (ref.figurePages && ref.figurePages.length)
         ? ch.figures.filter(f => ref.figurePages.includes(f.page))
         : (ref.includeAllFigures ? ch.figures : []);
+      return { ref, idx, ch, items, firstPage, regCards, tblCount, noteCount, headings, figs };
+    }).filter(Boolean);
 
-      return `
-        <div class="ds-box" data-ds-box="${idx}">
-          <div class="ds-topbar">
-            <div>
-              <div class="ds-source-title">${esc(ch.sec)} · ${esc(ref.label || ch.title)}</div>
-              <div class="ds-source-meta">
-                ${esc(db.source)} · ${regCount} thanh ghi · ${tblCount} bảng · ${noteCount} Note/Caution
+    // 1. Sơ đồ bit 8-bit & hình khối trực quan từ Datasheet (luôn hiển thị gọn, không đổ chữ tiếng Anh dài)
+    const allRegs = [];
+    const seenRegs = new Set();
+    const allFigs = [];
+    const seenFigs = new Set();
+    slicedRefs.forEach(s => {
+      s.regCards.forEach(r => {
+        const key = `${r.name}_${r.page}`;
+        if (!seenRegs.has(key)) {
+          seenRegs.add(key);
+          allRegs.push(r);
+        }
+      });
+      s.figs.forEach(f => {
+        if (!seenFigs.has(f.page)) {
+          seenFigs.add(f.page);
+          allFigs.push(f);
+        }
+      });
+    });
+
+    const visualSectionHtml = (allRegs.length || allFigs.length) ? `
+      <section class="section-block ${guideHtml ? "" : "flush-top"}">
+        <h2>Sơ đồ bit thanh ghi và hình vẽ trích từ Datasheet</h2>
+        <p class="section-intro">Đối chiếu nhanh vị trí từng bit (<code>Bit 7..0</code>, <code>Read/Write</code>, <code>Initial Value</code>) và sơ đồ khối phần cứng gốc của ATmega328P.</p>
+        ${allRegs.map(r => renderRegCard(r)).join("")}
+        ${renderFigureCards(allFigs, db.pdfUrl)}
+      </section>
+    ` : "";
+
+    // 2. Trích dẫn nguyên văn tiếng Anh (gấp gọn mặc định để đối chiếu khi cần)
+    const citationsHtml = `
+      <section class="section-block">
+        <h2>Trích dẫn nguyên văn Datasheet (mở khi cần đối chiếu chi tiết)</h2>
+        <p class="section-intro">Dành cho lúc bạn muốn kiểm chứng câu chữ gốc tiếng Anh, bảng chân lý đầy đủ hoặc mở thẳng trang PDF chính hãng Microchip DS40002061B.</p>
+        <div class="ds-citations-list">
+          ${slicedRefs.map(s => `
+            <details class="ds-citation-drawer" data-ds-box="${s.idx}">
+              <summary class="ds-citation-summary">
+                <span class="ds-citation-summary-main">
+                  <span class="ds-citation-chevron" aria-hidden="true">▸</span>
+                  <span>
+                    <strong class="ds-citation-title">${esc(s.ch.sec)} · ${esc(s.ref.label || s.ch.title)}</strong>
+                    <span class="ds-citation-meta">DS40002061B · tr. ${s.firstPage} · ${s.regCards.length} thanh ghi · ${s.tblCount} bảng · ${s.noteCount} Note/Caution</span>
+                  </span>
+                </span>
+                <span class="ds-citation-actions">
+                  <a class="text-link" href="${db.pdfUrl}#page=${s.firstPage}" target="_blank" rel="noopener">Mở PDF (p.${s.firstPage}) ↗</a>
+                  <a class="text-link" href="#ds/${s.ch.id}">Trọn bộ ${esc(s.ch.sec)} →</a>
+                </span>
+              </summary>
+              <div class="ds-citation-content">
+                ${s.headings.length > 1 ? `
+                  <div class="ds-sec-nav">
+                    <span class="ds-sec-nav-label">Đi nhanh tới mục:</span>
+                    ${s.headings.map(h => `<button type="button" class="ds-toc-link" data-jump="sec-${esc(h.sec)}">${esc(h.sec)}</button>`).join("")}
+                  </div>
+                ` : ""}
+                <div class="ds-body">
+                  ${s.items.map(it => renderItem(it, db.pdfUrl)).join("")}
+                </div>
               </div>
-            </div>
-            <div class="ds-topbar-links">
-              <a class="text-link" href="${db.pdfUrl}#page=${firstPage}" target="_blank" rel="noopener">Mở PDF (p.${firstPage}) ↗</a>
-              <a class="text-link" href="#ds/${ch.id}">Trọn bộ ${esc(ch.sec)} →</a>
-            </div>
-          </div>
-          ${headings.length > 1 ? `
-            <div class="ds-sec-nav">
-              <span class="ds-sec-nav-label">Đi nhanh tới mục:</span>
-              ${headings.map(h => `<button type="button" class="ds-toc-link" data-jump="sec-${esc(h.sec)}">${esc(h.sec)}</button>`).join("")}
-            </div>
-          ` : ""}
-          <div class="ds-body">
-            ${items.map(it => renderItem(it, db.pdfUrl)).join("")}
-            ${renderFigureCards(figs, db.pdfUrl)}
-          </div>
+            </details>
+          `).join("")}
         </div>
-      `;
-    }).join("");
+      </section>
+    `;
+
+    return guideHtml + visualSectionHtml + citationsHtml;
   }
 
   function renderDatasheetLibrary(mainEl, activeChapterId) {

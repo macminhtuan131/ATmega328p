@@ -955,6 +955,182 @@ code {
 .tok-cmt { color: #7c90a6; font-style: italic; }
 
 /* ---------- Official Datasheet Verbatim Editorial Surface ---------- */
+.guide-head {
+  margin-bottom: 14px;
+}
+
+.guide-citation-line {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  font-family: var(--mono);
+  margin-top: 2px;
+}
+
+.guide-citation-line strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.guide-prose p {
+  font-size: var(--fs-body);
+  color: var(--ink-2);
+  max-width: 68ch;
+  margin-bottom: 12px;
+}
+
+.guide-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.guide-subhead {
+  margin: 22px 0 10px;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.guide-points {
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.guide-point-row {
+  display: grid;
+  grid-template-columns: minmax(210px, 280px) minmax(0, 1fr);
+  gap: 6px 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: baseline;
+}
+
+.guide-point-row dt {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.guide-point-row dt code {
+  width: fit-content;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.guide-point-ref {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.guide-point-row dd {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--ink-2);
+}
+
+.guide-pitfalls {
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: var(--amber-soft);
+  border-left: 3px solid var(--amber);
+  color: var(--amber-tx);
+  max-width: 72ch;
+}
+
+.guide-pitfalls-title {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.guide-pitfalls ul {
+  padding-left: 20px;
+  font-size: var(--fs-body);
+}
+
+.guide-pitfalls li {
+  margin-bottom: 6px;
+}
+
+.guide-pitfalls li:last-child {
+  margin-bottom: 0;
+}
+
+/* Collapsible Verbatim Datasheet Citation Drawer */
+.ds-citations-list {
+  border-top: 1px solid var(--border);
+}
+
+.ds-citation-drawer {
+  border-bottom: 1px solid var(--border);
+}
+
+.ds-citation-summary {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 14px 4px;
+  cursor: pointer;
+  transition: background-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ds-citation-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ds-citation-summary:hover {
+  background: var(--bg-rail);
+}
+
+.ds-citation-summary-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ds-citation-chevron {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: var(--fs-body);
+  color: var(--accent);
+  line-height: 1.4;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ds-citation-drawer[open] .ds-citation-chevron {
+  transform: rotate(90deg);
+}
+
+.ds-citation-title {
+  display: block;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ds-citation-meta {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ds-citation-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ds-citation-content {
+  padding: 4px 0 20px 22px;
+  border-top: 1px solid var(--border);
+}
+
 .ds-box {
   padding-top: 22px;
   margin-top: 22px;
@@ -1794,6 +1970,15 @@ code {
 
   .matrix-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-point-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .ds-citation-content {
+    padding-left: 0;
   }
 
   .workspace-tabs {

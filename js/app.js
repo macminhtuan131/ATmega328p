@@ -198,7 +198,7 @@
       <header class="page-header">
         <h1>Thực hành ATmega328P theo Datasheet gốc</h1>
         <p class="page-desc">
-          Trích xuất nguyên văn từ <code>ATmega328P.pdf</code> (Microchip DS40002061B) gồm 13 chương, 60 sơ đồ thanh ghi, 85 bảng chân lý và 42 chú ý, kết hợp 26 bài thực hành Tinkercad và Microchip Studio để hoàn thiện dự án Quạt Làm mát Thông minh.
+          Giải thích bản chất phần cứng và từng thanh ghi bằng tiếng Việt dễ hiểu, rút trích trực tiếp từ <code>ATmega328P.pdf</code> (Microchip DS40002061B) kèm trích dẫn nguồn theo từng mục, bảng, trang và 26 bài thực hành Tinkercad / Microchip Studio cho dự án Quạt Làm mát Thông minh.
         </p>
         <p class="page-meta-line">
           Tiến độ hiện tại: <strong>${doneLessons}/${data.lessons.length} bài</strong> hoàn thành checklist · Tài liệu đối chiếu: <strong>158 trang gốc DS40002061B</strong> · Nhấn <code>Ctrl K</code> để tra nhanh thanh ghi hoặc bit.
@@ -293,23 +293,17 @@
       </header>
 
       <div class="workspace-tabs" role="tablist" aria-label="Chế độ xem bài học">
-        <button type="button" role="tab" aria-selected="true" class="ws-tab active" data-ws="datasheet">1. Datasheet gốc <span class="ws-count">(${dsStats.regs + dsStats.tbls})</span></button>
+        <button type="button" role="tab" aria-selected="true" class="ws-tab active" data-ws="datasheet">1. Giải thích &amp; Trích dẫn</button>
         <button type="button" role="tab" aria-selected="false" class="ws-tab" data-ws="practice">2. Mạch và Code Tinkercad <span class="ws-count">(${checkedCount}/${totalChecks})</span></button>
         <button type="button" role="tab" aria-selected="false" class="ws-tab" data-ws="verify">3. ${lesson.simulator ? "Mô phỏng và " : ""}Trắc nghiệm</button>
         <button type="button" role="tab" aria-selected="false" class="ws-tab" data-ws="all">Xem tất cả</button>
       </div>
 
-      <!-- PANE 1: VERBATIM DATASHEET -->
+      <!-- PANE 1: VIETNAMESE EXPLANATION + DATASHEET CITATIONS -->
       <div class="ws-pane" data-pane="datasheet">
-        <section class="section-block flush-top">
-          <h2>Tài liệu gốc trích nguyên văn từ ATmega328P.pdf</h2>
-          <p class="section-intro">
-            Đọc đầy đủ sơ đồ bit thanh ghi (<code>Read/Write</code>, <code>Initial Value</code>), bảng chân lý, công thức, <code>Note:</code>, <code>Caution:</code> và sơ đồ PDF trước khi nối mạch.
-          </p>
-          ${window.DatasheetUI && lesson.datasheetRefs
-            ? window.DatasheetUI.renderLessonDatasheet(lesson.datasheetRefs)
-            : `<div class="prose">${lesson.theoryHtml}</div>`}
-        </section>
+        ${window.DatasheetUI && lesson.datasheetRefs
+          ? window.DatasheetUI.renderLessonDatasheet(lesson.datasheetRefs, lesson.id)
+          : `<section class="section-block flush-top"><div class="prose">${lesson.theoryHtml}</div></section>`}
       </div>
 
       <!-- PANE 2: TINKERCAD WIRING + CODE (2-COLUMN WORKBENCH) -->
@@ -482,7 +476,7 @@
         } else {
           btn.classList.add("wrong");
           fb.style.color = "var(--rose-tx)";
-          fb.textContent = "Chưa chính xác. Hãy đối chiếu lại bảng trong Tab 1 (Datasheet gốc) rồi chọn lại.";
+          fb.textContent = "Chưa chính xác. Hãy xem lại phần giải thích thanh ghi và trích dẫn ở Tab 1 rồi chọn lại.";
         }
       });
     });
